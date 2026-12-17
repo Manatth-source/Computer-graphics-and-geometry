@@ -16,9 +16,13 @@ void TriangleRasterizer::fillTriangle(core::Canvas& canvas)
 	if (B_.y > C_.y) std::swap(B_, C_);
 
 	const long long denomI =
-		static_cast<long long>(B_.y - C_.y) * (A_.x - C_.x) +
-		static_cast<long long>(C_.x - B_.x) * (A_.y - C_.y);
-	if (denomI == 0) return; 
+		static_cast<long long>(B_.y - C_.y) * (A_.x - C_.x) -
+		static_cast<long long>(B_.x - C_.x) * (A_.y - C_.y);
+	if (denomI == 0) 
+	{
+		std::cout << "Вы пытаетесь вывести линию\n";
+		return;
+	};
 
 	const float ax = static_cast<float>(A_.x), ay = static_cast<float>(A_.y);
 	const float bx = static_cast<float>(B_.x), by = static_cast<float>(B_.y);
